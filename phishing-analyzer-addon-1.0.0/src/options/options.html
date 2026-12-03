@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Phishing Analyzer — Réglages</title>
+  <style>
+    body { max-width: 640px; margin: 24px auto; padding: 0 16px; font: 14px/1.5 system-ui, sans-serif; color: #1f2328; }
+    h1 { font-size: 20px; }
+    fieldset { border: 1px solid #d0d7de; border-radius: 8px; margin: 16px 0; padding: 12px 16px; }
+    legend { font-weight: 700; padding: 0 6px; }
+    label { display: block; margin: 8px 0 2px; font-weight: 600; }
+    input[type="text"], input[type="url"], textarea { width: 100%; padding: 7px 9px; border: 1px solid #d0d7de; border-radius: 6px; font: inherit; box-sizing: border-box; }
+    textarea { resize: vertical; font-family: ui-monospace, monospace; font-size: 12px; }
+    .hint { color: #57606a; font-size: 12px; margin: 2px 0 8px; }
+    button { background: #1a73e8; color: #fff; border: none; border-radius: 6px; padding: 8px 16px; font-weight: 700; cursor: pointer; }
+    button.secondary { background: #f0f4f9; color: #1f2328; border: 1px solid #d0d7de; }
+    #pa-status { margin-top: 10px; font-weight: 600; }
+    .intel-row { display: flex; gap: 6px; margin: 4px 0; }
+    .intel-row select, .intel-row input { padding: 5px; border: 1px solid #d0d7de; border-radius: 6px; font: inherit; }
+    .intel-row input { flex: 1; }
+  </style>
+</head>
+<body>
+  <h1>🛡 Phishing Analyzer — Réglages</h1>
+
+  <fieldset>
+    <legend>Vérification humaine</legend>
+    <label for="verificationAddress">Adresse de vérification manuelle</label>
+    <input type="text" id="verificationAddress" placeholder="bonbon.mangeur@gmail.com">
+    <p class="hint">Le bouton « Transmettre cet email pour vérification humaine » préremplit un brouillon vers cette adresse. Le vrai .eml original y est joint tel quel quand il est accessible.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Serveur d'analyse (réputation & antivirus) — optionnel</legend>
+    <label for="serverEndpoint">Point d'API du serveur d'analyse</label>
+    <input type="url" id="serverEndpoint" placeholder="https://analyse.example.com/api/scan">
+    <p class="hint">Contrat d'API : <code>docs/server-api.md</code>. L'addon n'y envoie que des indicateurs (domaines, URL, expéditeur, empreintes SHA-256) — jamais le contenu du message ni les pièces jointes en clair. Laissez vide pour désactiver.</p>
+    <label><input type="checkbox" id="serverScanAttachments"> Envoyer aussi les empreintes SHA-256 des pièces jointes pour analyse antivirus côté serveur (aucun fichier n'est envoyé ni exécuté).</label>
+    <p><button type="button" id="grantHost" class="secondary">Autoriser l'hôte du serveur dans le navigateur</button></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Analyse du domaine</legend>
+    <label><input type="checkbox" id="rdapEnabled" checked> Interroger RDAP pour l'âge d'enregistrement du domaine d'expédition (source fiable, lecture seule). Si indisponible, aucune hypothèse n'est faite.</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Analyse automatique</legend>
+    <label><input type="checkbox" id="autoAnalyze" checked> Analyser automatiquement chaque email dès son ouverture dans le webmail et afficher une bannière de verdict en haut de la page (clic sur la bannière → rapport détaillé). Le bouton 🛡 reste disponible pour une analyse manuelle.</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Expéditeurs et personnes de confiance</legend>
+    <p class="hint">Un expéditeur de confiance allège légèrement le score, sans jamais conclure seul qu'un email est sûr. Une personne de votre entourage dont le nom est repris depuis une <em>autre</em> adresse déclenche une alerte critique d'usurpation (faux « boss » / faux fournisseur).</p>
+    <label for="trustedSenders">Expéditeurs de confiance (un par ligne : email ou domaine)</label>
+    <textarea id="trustedSenders" rows="3" placeholder="paypal.com&#10;service@ma-banque.fr"></textarea>
+    <label for="trustedPeople">Personnes de confiance (une par ligne : « Nom Prénom &lt;email@x.fr&gt; »)</label>
+    <textarea id="trustedPeople" rows="3" placeholder="Jean Dupont &lt;jean.dupont@entreprise.fr&gt;"></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>Base locale d'avis (vos signalements)</legend>
+    <p class="hint">Ajoutez des indicateurs que VOUS avez confirmés malveillants ou légitimes ; ils pèsent dans le score.</p>
+    <div id="intelList"></div>
+    <div class="intel-row">
+      <select id="intelKind">
+        <option value="domain">domaine</option><option value="url">url</option>
+        <option value="sender">expéditeur</option><option value="sha256">sha256</option><option value="ip">ip</option>
+      </select>
+      <input type="text" id="intelValue" placeholder="ex. evil.xyz">
+      <select id="intelVerdict"><option value="malicious">malveillant</option><option value="legitimate">légitime</option></select>
+      <button type="button" id="intelAdd" class="secondary">+</button>
+    </div>
+  </fieldset>
+
+  <button id="save">💾 Enregistrer</button>
+  <span id="pa-status"></span>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

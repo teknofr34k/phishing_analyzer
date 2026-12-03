@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Phishing Analyzer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../../icons/icon48.png" alt="" width="28" height="28">
+    <h1>Phishing Analyzer</h1>
+  </header>
+  <p id="pa-provider" class="muted">Webmail détecté : …</p>
+  <button id="pa-analyze" class="primary">🛡 Analyser l'email ouvert</button>
+  <div id="pa-result" class="result hidden"></div>
+  <p class="muted small">Aucun lien de l'email n'est jamais ouvert automatiquement.<br>Aucune pièce jointe n'est jamais exécutée.</p>
+  <footer>
+    <button id="pa-options" class="link">⚙ Réglages</button>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
